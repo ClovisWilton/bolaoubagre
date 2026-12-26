@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista do jogo · BouB</title>
+<link rel="icon" href="img/favicon.png">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0f3d22; color: #fff; text-align: center; }
+  main { max-width: 420px; margin: 0 auto; padding: 48px 24px; }
+  h1 { margin: 8px 0; }
+  .code { font-size: 28px; letter-spacing: 4px; background: #fff; color: #0f3d22; border-radius: 12px; padding: 12px; margin: 16px 0; font-weight: 700; }
+  a.btn { display: block; background: #f2b705; color: #111; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 12px; margin: 12px 0; }
+  small { opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+  <img src="img/logo.png" alt="BouB" width="140" height="140" style="background:#fff;border-radius:24px;padding:8px">
+  <h1>Bola ou Bagre?</h1>
+  <p>Confirme sua presença na lista do jogo pelo app.</p>
+  <a class="btn" id="open" href="#">Abrir no app</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=br.com.bolaoubagre.app">Baixar na Google Play</a>
+  <small>Já tem o app? Toque em "Abrir no app" e depois em "Quero jogar". Ainda não tem? Baixe, faça o cadastro e toque de novo no link da lista.</small>
+</main>
+<script>
+  const id = (new URLSearchParams(location.search).get('id') || '').replace(/[^a-fA-F0-9-]/g, '').slice(0, 36);
+  const link = 'bolaoubagre://jogo/' + id;
+  document.getElementById('open').href = link;
+  if (id) setTimeout(() => { location.href = link; }, 300);
+</script>
+</body>
+</html>
